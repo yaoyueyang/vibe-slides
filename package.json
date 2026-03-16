@@ -1,0 +1,10 @@
+{
+  "scripts": {
+    "slides": "npm --prefix \"./vibe-slides\" run dev:fixed",
+    "slides:sync": "npm --prefix \"./vibe-slides\" run slides:sync",
+    "dev:fixed": "npm --prefix \"./vibe-slides\" run dev:fixed",
+    "dev": "npm --prefix \"./vibe-slides\" run dev",
+    "preview": "npm --prefix \"./vibe-slides\" run preview",
+    "ascii:preview": "npm --prefix \"./vibe-slides\" run generate-ascii-preview"
+  }
+}

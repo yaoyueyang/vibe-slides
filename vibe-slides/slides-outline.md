@@ -1,0 +1,1 @@
+../slides-outline.vibe-coding.md

@@ -1,0 +1,57 @@
+/**
+ * Deck 原子样式层：设计变量
+ * 由「像素 (Pixel)」subagent 维护，其他 agent 仅引用不直接修改此处。
+ */
+:root {
+  /* 画布 / 背景 */
+  --deck-bg: #050505;
+  --deck-text: #E5E5E5;
+  --deck-text-muted: #A1A1AA;
+  --deck-selection-bg: #334155;
+
+  /* 终端装饰 */
+  --terminal-grid: rgba(56, 189, 248, 0.04);
+  --terminal-scanline: rgba(0, 0, 0, 0.4);
+  --terminal-frame: rgba(56, 189, 248, 0.25);
+
+  /* 窗口 */
+  --window-bg: #030405; /* 更深、偏蓝的黑色 */
+  --window-bg-95: rgba(3, 4, 5, 0.95);
+  --window-border: rgba(56, 189, 248, 0.35); /* 终端蓝边框，加厚感 */
+  --window-header-bg: #020304; /* 极暗的蓝黑色 */
+  --window-header-border: rgba(56, 189, 248, 0.3);
+  --window-border-hover: rgba(56, 189, 248, 0.6);
+
+  /* 强调色 */
+  --accent-green: #38BDF8; /* 偏蓝的青色 (Sky-400) */
+  --accent-green-glow: #7DD3FC; /* (Sky-300) */
+  --accent-blue: #818CF8;
+  --accent-yellow: #FBBF24;
+
+  /* 文案层级 */
+  --text-primary: #E5E5E5;
+  --text-secondary: #D4D4D8;
+  --text-muted: #A1A1AA;
+  --text-dim: #666666;
+  --text-subtle: #444444;
+  --text-white: #F3F4F6;
+
+  /* 组件 / UI */
+  --ui-bg-hover: #2A2A2A;
+  --ui-bg-prompt: rgba(17, 17, 17, 0.5);
+  --ui-toast-bg: #2D2D2D;
+
+  /* 背景装饰 */
+  --blob-blue: rgba(30, 58, 138, 0.0); /* 隐藏 blob */
+  --blob-green: rgba(4, 120, 87, 0.0); /* 隐藏 blob */
+  --hero-title: rgba(34, 197, 94, 0.1);
+  --hero-subtitle: rgba(34, 197, 94, 0.06);
+
+  /* Mac 窗口按钮（原子色） */
+  --mac-red: #E57368;
+  --mac-red-hover: #D96356;
+  --mac-yellow: #EBC14F;
+  --mac-yellow-hover: #DEB340;
+  --mac-green: #67C759;
+  --mac-green-hover: #5BB94C;
+}
