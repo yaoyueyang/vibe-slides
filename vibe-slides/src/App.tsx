@@ -17,6 +17,7 @@ function App() {
   const [isMinimized, setIsMinimized] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [activeImage, setActiveImage] = useState<number | null>(null);
+  const [hoveredMediaId, setHoveredMediaId] = useState<number | null>(null);
   const [typedCmd, setTypedCmd] = useState('');
   const [mediaAspectMap, setMediaAspectMap] = useState<Record<string, number>>({});
 
@@ -185,6 +186,13 @@ function App() {
       {/* 散落的媒体 */}
       {dynamicBackgroundMedia.map((media: { id: number; src: string; type: string; top: string; left: string; rotate: number }, index: number) => {
         const isActive = activeImage === media.id;
+        const isHovered = hoveredMediaId === media.id;
+        const topNum = parseFloat(media.top);
+        const leftNum = parseFloat(media.left);
+        // deck 最小化时往中心收拢，最大化时略向外发散
+        const pull = isMinimized ? 0.72 : 1.12;
+        const displayTop = media.id === 1 ? 50 : 50 + (topNum - 50) * pull;
+        const displayLeft = media.id === 1 ? 50 : 50 + (leftNum - 50) * pull;
         const ratio = mediaAspectMap[media.src] ?? (media.type === 'video' ? 16 / 9 : 4 / 3);
         const isPortrait = ratio < 1;
         const isSquare = ratio >= 0.85 && ratio <= 1.15;
@@ -213,17 +221,20 @@ function App() {
           },
           initial: { x: '-50%', y: '-50%' },
           animate: {
-            top: isActive ? '50%' : media.top,
-            left: isActive ? '50%' : media.left,
+            top: isActive ? '50%' : `${displayTop}%`,
+            left: isActive ? '50%' : `${displayLeft}%`,
             x: '-50%',
             y: '-50%',
             width: isActive ? expandedWidth : thumbWidth,
-            rotate: isActive ? 0 : media.rotate,
+            rotate: isActive ? 0 : (isHovered ? 0 : media.rotate),
+            scale: isActive ? 1 : (isHovered ? 1.08 : 1),
             zIndex: isActive ? 120 : 10 + (index % 5),
             boxShadow: isActive ? "0 40px 80px -20px rgba(0, 0, 0, 0.5)" : "0 8px 30px rgb(0,0,0,0.12)",
           },
           transition: { type: "spring" as const, stiffness: 250, damping: 25 },
-          onClick: () => setActiveImage(isActive ? null : media.id)
+          onClick: () => setActiveImage(isActive ? null : media.id),
+          onHoverStart: () => setHoveredMediaId(media.id),
+          onHoverEnd: () => setHoveredMediaId(null),
         };
 
         if (media.type === 'video') {
