@@ -60,11 +60,16 @@ That file is the only one to edit day to day; see [Slide syntax](docs/slide-synt
 If you use **Cursor** or another AI coding tool, paste one of the prompts below for env setup and project overview.
 
 ```
-请帮我初始化这个仓库的本地开发环境。主工程在 vibe-slides/ 目录，需要 Node 20.19+ 和 npm 10+。帮我安装依赖并启动开发服务。如果系统不支持 bash，就用 npm --prefix ./vibe-slides run dev 启动。然后阅读 README 和 docs/ 目录里的文档，向我总结：怎么改文案、怎么换背景图、怎么选 ASCII 字体。
+请帮我初始化这个仓库的本地开发环境。主工程在 vibe-slides/ 目录，需要 Node 20.19+ 和 npm 10+。
+帮我安装依赖并启动开发服务。如果系统不支持 bash，就用 npm --prefix ./vibe-slides run dev 启动。
+然后阅读 README 和 docs/ 目录里的文档，向我总结：怎么改文案、怎么换背景图、怎么选 ASCII 字体。
 ```
 
 ```
-Please help me set up the local dev environment for this repo. The main app is in vibe-slides/, needs Node 20.19+ and npm 10+. Install deps and start the dev server. If bash isn't available, use npm --prefix ./vibe-slides run dev. Then read the README and docs/, and summarize: how to edit copy, how to change background images, and how to choose ASCII fonts.
+Please help me set up the local dev environment for this repo.
+The main app is in vibe-slides/, needs Node 20.19+ and npm 10+.
+Install deps and start the dev server. If bash isn't available, use npm --prefix ./vibe-slides run dev.
+Then read the README and docs/, and summarize: how to edit copy, how to change background images, and how to choose ASCII fonts.
 ```
 
 ---
